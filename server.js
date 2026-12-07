@@ -1,5 +1,6 @@
 // خادم ملفات ثابتة صغير. الفيديو لا يغادر متصفح المستخدم إطلاقاً.
 import http from 'node:http';
+import { execFile } from 'node:child_process';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,4 +43,10 @@ export const server = http.createServer(async (req, res) => {
 });
 
 const port = process.env.PORT || 3000;
-server.listen(port, () => console.log(`listening on ${port}`));
+server.listen(port, () => {
+  const url = `http://localhost:${port}`;
+  console.log(`Local: ${url}`);
+  if (process.env.npm_lifecycle_event === 'dev' && process.platform === 'darwin') {
+    execFile('open', [url], () => {});
+  }
+});
