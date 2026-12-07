@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل عين التحكم — كيف يعمل وكيف تستخدمه</title>
+<style>
+:root{--bg:#0b1120;--panel:#151f36;--line:#2a3857;--text:#eef2ff;--muted:#9aa7c7;--accent:#5eead4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.9 system-ui,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:860px;margin:auto;padding:0 20px 60px}
+header{padding:56px 0 24px}
+h1{font-size:clamp(2rem,6vw,3rem);color:var(--accent);line-height:1.4}
+h2{margin:48px 0 14px;font-size:1.6rem;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{margin:22px 0 8px}
+p{margin-bottom:12px}
+a{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a,.cta{border:1px solid var(--line);border-radius:30px;padding:6px 16px;text-decoration:none}
+.cta{display:inline-block;background:var(--accent);color:#06231f;font-weight:700}
+ul,ol{padding-inline-start:22px;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{margin-top:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-bottom:12px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:right;vertical-align:top}
+th{background:var(--panel)}
+pre{direction:ltr;text-align:left;background:#060b16;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font-size:.9rem;margin-bottom:12px}
+code{font-family:ui-monospace,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>عين التحكم</h1>
+  <p>نظام للتحكم بالحاسوب بالنظر والرمش باستخدام كاميرا عادية، بدون يدين أو فأرة.</p>
+  <a class="cta" href="/">افتح التطبيق</a>
+  <nav>
+    <a href="#how">كيف يعمل</a><a href="#app">التطبيق</a><a href="#use">الاستخدام</a><a href="#gestures">الحركات</a>
+    <a href="#desktop">برنامج الحاسوب</a><a href="#tech">التقنيات</a><a href="#limits">الحدود</a>
+  </nav>
+</header>
+
+<h2 id="how">كيف يعمل النظام</h2>
+<ol>
+  <li><b>التقاط الصورة:</b> تقرأ الكاميرا وجهك إطاراً بعد إطار.</li>
+  <li><b>تحديد الوجه والعين:</b> نموذج MediaPipe Face Landmarker يستخرج معالم الوجه والقزحية، ودرجة إغلاق كل عين، واتجاه الرأس.</li>
+  <li><b>تقدير نقطة النظر:</b> أثناء المعايرة تنظر إلى 13 نقطة، فيتعلم نموذج انحدار (Ridge Regression) العلاقة بين وضع عينك ومكان نظرك على الشاشة.</li>
+  <li><b>تنعيم الحركة:</b> مرشح One Euro يقلل اهتزاز المؤشر مع بقائه سريع الاستجابة.</li>
+  <li><b>كشف الحركات:</b> يُقاس زمن الإغلاق ومقدار فتح العين للتمييز بين الرمشة الطبيعية والمتعمدة.</li>
+  <li><b>تنفيذ الأمر:</b> كل حركة مرتبطة بأمر يمكنك تغييره.</li>
+</ol>
+<p class="muted">الذكاء الاصطناعي هنا هو نموذج جاهز لقراءة الوجه، ونموذج صغير يُدرَّب على كل مستخدم أثناء المعايرة.</p>
+<p>الخصوصية: صورة الكاميرا تُعالَج على جهازك ولا تُرسل إلى الخادم.</p>
+
+<h2 id="app">التطبيق</h2>
+<div class="cards">
+  <div class="card"><h3>الصور</h3>فتح صورة وتكبيرها وتصغيرها والتنقل بين الصور.</div>
+  <div class="card"><h3>المتصفح</h3>قارئ لويكيبيديا العربية: فتح المقالات والروابط والرجوع والتمرير.</div>
+  <div class="card"><h3>العروض</h3>التنقل بين الشرائح بالنظر يميناً ويساراً.</div>
+  <div class="card"><h3>الإعدادات</h3>مدة التثبيت، وربط الحركات بالأوامر، وتدريب تسلسلات خاصة.</div>
+  <div class="card"><h3>المساعدة</h3>قائمة الحركات الحالية وأوامرها.</div>
+</div>
+
+<h2 id="use">طريقة الاستخدام</h2>
+<ol>
+  <li>افتح <a href="/">التطبيق</a> على حاسوب فيه كاميرا.</li>
+  <li>اجلس مقابل الكاميرا بإضاءة أمامية جيدة.</li>
+  <li>اكتب اسمك، فلكل مستخدم تدريبه، ثم اضغط «تشغيل الكاميرا والمعايرة» واسمح باستخدام الكاميرا.</li>
+  <li>انظر إلى كل دائرة دون تحريك رأسك.</li>
+  <li>أغلق عينيك عندما يُطلب منك، ثم افتحهما بأوسع ما تستطيع.</li>
+  <li>انظر إلى أي أيقونة ثانية واحدة لفتحها.</li>
+</ol>
+<h3>تدريب حركة خاصة</h3>
+<p>من الإعدادات اختر «الأمر المطلوب»، ثم «ابدأ التسجيل»، ونفّذ حركتين أو أكثر، ثم «حفظ التسلسل».</p>
+<h3>التجربة بدون كاميرا</h3>
+<p>اختر «تجربة بالفأرة»: المؤشر يمثل نظرك، والمسافة = رمشة، و W = فتح واسع، و S = تضييق، و X = إغلاق طويل، و P = إيقاف مؤقت، و Q = غمزة يسرى، والأسهم = نظرة سريعة.</p>
+
+<h2 id="gestures">الحركات الافتراضية</h2>
+<div class="scroll"><table>
+<tr><th>الحركة</th><th>في التطبيق</th><th>في برنامج الحاسوب</th></tr>
+<tr><td>تثبيت النظر</td><td>نقر</td><td>نقر</td></tr>
+<tr><td>رمشة متعمدة (0.35–1.1 ثانية)</td><td>نقر</td><td>نقر</td></tr>
+<tr><td>إغلاق 1.1–2.8 ثانية</td><td>إغلاق النافذة</td><td>إغلاق النافذة</td></tr>
+<tr><td>إغلاق 3 ثوانٍ</td><td>إيقاف / استئناف</td><td>إيقاف / استئناف</td></tr>
+<tr><td>فتح العينين بشكل واسع</td><td>تكبير</td><td>تكبير</td></tr>
+<tr><td>تضييق العينين</td><td>تصغير</td><td>تصغير</td></tr>
+<tr><td>نظرة سريعة يمين / يسار</td><td>التالي / السابق</td><td>سهم يمين / يسار</td></tr>
+<tr><td>نظرة سريعة أعلى / أسفل</td><td>تمرير</td><td>تمرير</td></tr>
+<tr><td>غمزة يسرى</td><td>التنقل بين التطبيقات</td><td>التنقل بين النوافذ</td></tr>
+<tr><td>غمزة يمنى</td><td>بدون أمر</td><td>نقر مزدوج</td></tr>
+</table></div>
+<p class="muted">النظرة السريعة: من وسط الشاشة إلى حافتها ثم العودة خلال ثانية تقريباً. الرمشة الطبيعية القصيرة لا تنقر.</p>
+
+<h2 id="desktop">برنامج التحكم بالحاسوب كاملاً</h2>
+<p>المتصفح لا يسمح لأي موقع بتحريك فأرة النظام، لذلك يوجد برنامج بايثون منفصل في مجلد <code>desktop</code> داخل <a href="https://github.com/nabaa-dev/eye-controlled">مستودع المشروع</a>. يحتاج Python من 3.9 إلى 3.12.</p>
+<pre><code>git clone https://github.com/nabaa-dev/eye-controlled
+cd eye-controlled/desktop
+python -m venv .venv
+.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python eye_control.py</code></pre>
+<ul>
+  <li>إعادة المعايرة: <code>python eye_control.py --calibrate</code></li>
+  <li>مستخدم آخر: <code>python eye_control.py --user ali</code></li>
+  <li>تدريب تسلسل خاص: <code>python eye_control.py --teach desktop</code></li>
+  <li>على ماك فعّل صلاحيتي Camera و Accessibility للطرفية.</li>
+  <li>للإيقاف: ادفع الفأرة الحقيقية إلى زاوية الشاشة أو اضغط Ctrl+C.</li>
+</ul>
+
+<h2 id="tech">التقنيات والمكتبات</h2>
+<div class="scroll"><table>
+<tr><th>التقنية</th><th>دورها</th></tr>
+<tr><td colspan="2"><b>تطبيق الويب</b></td></tr>
+<tr><td>HTML و CSS و JavaScript (ES Modules)</td><td>الواجهة، بدون إطار عمل</td></tr>
+<tr><td><code>@mediapipe/tasks-vision</code> 0.10.35</td><td>قراءة معالم الوجه والعين داخل المتصفح (WebAssembly)</td></tr>
+<tr><td><code>getUserMedia</code></td><td>الوصول إلى الكاميرا</td></tr>
+<tr><td><code>localStorage</code></td><td>حفظ المعايرة والإعدادات لكل مستخدم</td></tr>
+<tr><td>MediaWiki API</td><td>جلب مقالات ويكيبيديا</td></tr>
+<tr><td>Node.js (وحدة <code>http</code>)</td><td>خادم الملفات</td></tr>
+<tr><td><code>node:test</code></td><td>اختبار المنطق</td></tr>
+<tr><td colspan="2"><b>برنامج الحاسوب</b></td></tr>
+<tr><td>Python</td><td>لغة البرنامج</td></tr>
+<tr><td>MediaPipe</td><td>قراءة الوجه والعين</td></tr>
+<tr><td>OpenCV (<code>opencv-contrib-python</code>)</td><td>الكاميرا وشاشة المعايرة</td></tr>
+<tr><td>NumPy</td><td>حسابات نموذج النظر</td></tr>
+<tr><td>PyAutoGUI</td><td>تحريك الفأرة وإرسال الأوامر</td></tr>
+<tr><td colspan="2"><b>النشر</b></td></tr>
+<tr><td>Docker و Railway و GitHub</td><td>البناء والاستضافة وحفظ الكود</td></tr>
+</table></div>
+
+<h2 id="limits">حدود النسخة الحالية</h2>
+<ul>
+  <li>دقة كاميرا الويب تقريبية: تناسب الأزرار الكبيرة لا النصوص الصغيرة.</li>
+  <li>تغيير وضع الرأس أو الإضاءة قد يستدعي إعادة المعايرة.</li>
+  <li>الحركات الخاصة تركيبات من الحركات المعرّفة.</li>
+  <li>لا توجد لوحة مفاتيح على الشاشة بعد، ولا تحكم بالأجهزة الذكية.</li>
+</ul>
+</div>
+</body>
+</html>

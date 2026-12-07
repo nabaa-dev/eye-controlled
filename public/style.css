@@ -1,0 +1,52 @@
+:root{--bg:#0b1120;--panel:#151f36;--line:#2a3857;--text:#eef2ff;--muted:#9aa7c7;--accent:#5eead4;--warn:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:16px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 22px;cursor:pointer;min-height:56px}
+button.primary{background:var(--accent);color:#06231f;border-color:var(--accent);font-weight:700}
+.target.gazed{border-color:var(--accent);box-shadow:0 0 0 4px #5eead455}
+.target.selected{border-color:var(--warn)}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header strong{font-size:1.2rem;color:var(--accent)}
+#status{color:var(--muted);margin-inline-end:auto}
+.meter{width:60px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px;gap:12px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:20px;overflow:auto}
+.icon{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.3rem;gap:8px}
+.icon b{font-size:3.2rem;line-height:1.2}
+.bar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bar button{flex:1;max-width:240px}
+.view{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:16px;position:relative}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(140px,1fr);gap:16px;padding:16px;height:100%}
+.photos button{padding:6px;overflow:hidden}
+.photos img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.full{width:100%;height:100%;object-fit:contain;transition:transform .25s}
+.slide{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}
+.slide h2{font-size:2.6rem;color:var(--accent)}
+.slide p{font-size:1.4rem;max-width:36ch}
+.article{padding:24px 32px;font-size:1.3rem;line-height:2.4;max-width:900px;margin:auto}
+.article a{color:var(--accent);display:inline-block;padding:2px 8px;border:2px solid transparent;border-radius:8px;cursor:pointer}
+.article p,.article h2,.article h3{margin-bottom:18px}
+.settings{padding:20px;max-width:760px;margin:auto;display:flex;flex-direction:column;gap:10px}
+.settings .item{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.settings .item button{min-width:230px}
+.settings h2{margin-top:16px;color:var(--accent)}
+.overlay{position:fixed;inset:0;background:#0b1120f5;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;overflow:auto}
+.card{max-width:560px;display:flex;flex-direction:column;gap:14px;margin:auto}
+.card h1{font-size:2.4rem;color:var(--accent)}
+.card input{display:block;width:100%;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.hint{color:var(--muted)}
+.error{color:#fca5a5}
+#calibText{position:absolute;top:30%;width:90%;text-align:center;font-size:1.5rem;pointer-events:none}
+#dot{position:fixed;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--warn);border:11px solid #fff}
+#dot.recording{background:var(--accent)}
+#calibCancel{position:absolute;bottom:25%}
+#cursor{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;z-index:30}
+#cursor circle{fill:none;stroke:#ffffff66;stroke-width:3}
+#cursor #ring{stroke:var(--accent);stroke-width:5;stroke-dasharray:119.4;stroke-dashoffset:119.4;transform:rotate(-90deg);transform-origin:center}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#06231f;padding:8px 20px;border-radius:30px;font-weight:700;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+#toast.show{opacity:1}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.photos{grid-template-columns:repeat(2,1fr)}header button{padding:6px 12px;min-height:40px}}
